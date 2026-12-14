@@ -1,0 +1,7 @@
+Test set: 226 images, 384 animals.
+Overall: P=0.950, R=0.925, F1=0.937, mAP@0.5=0.975, mAP@0.5:0.95=0.816.
+Best class (mAP@0.5:0.95): rhino (0.874); weakest: elephant (0.777).
+Recall by object size: small <2%: 1.00, medium 2-10%: 0.90, large 10-30%: 0.97, very large >30%: 0.98.
+Recall by animals per image: 1 animal: 0.98, 2-3: 0.96, 4-6: 0.93, 7+: 0.88.
+Errors at conf>=0.25: 57 false positives, 14 missed, 1 misclassified animals.
+Training stopped after 100 epochs (best epoch 88).

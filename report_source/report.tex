@@ -1,0 +1,248 @@
+% AIDE 3628 Image Processing - Term project report (IEEE double-column, IEEEtran conference class)
+% Compile on Overleaf: New Project -> Upload Project -> upload this folder (report.tex + figures/), compiler pdfLaTeX.
+\documentclass[conference]{IEEEtran}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{amsmath}
+\usepackage{cite}
+\usepackage{url}
+\graphicspath{{figures/}}
+
+\begin{document}
+
+\title{African Wildlife Detection Using YOLO11:\\Buffalo, Elephant, Rhino and Zebra}
+
+\author{\IEEEauthorblockN{Muhammet Berke A\u{g}aya}
+\IEEEauthorblockA{\textit{Department of Computer Engineering}\\
+\textit{Faculty of Computer and Information Technologies}\\
+\textit{\.{I}stanbul University}, \.{I}stanbul, T\"{u}rkiye\\
+Student ID: 5001230021}}
+
+\maketitle
+
+\begin{abstract}
+A YOLO11s detector fine-tuned in under half an hour finds African buffalo, elephants, rhinos and zebras in held-out test images with mAP@0.5 of 0.975 and an F1-score of 0.937, assigns the wrong species to only 1 of 384 animals at the 0.25 operating threshold (4 when every low-confidence box is counted), and runs at 7.9\,ms per image on a Tesla T4 GPU. Its main weakness appears to be crowding: recall tends to fall from 0.98 for single animals to 0.93 when four to six animals share an image. The detector starts from COCO-pretrained weights and is trained on the African Wildlife dataset (1504 images, 2685 bounding boxes) with a fixed-seed, class-stratified 70/15/15 train/validation/test split; the test set was used once, for the final evaluation. A duplicate check found 19 test images that repeat a training or validation photo; without them mAP@0.5 is 0.973. Overall precision is 0.950, recall 0.925 and mAP@0.5:0.95 0.816. Part of the remaining false positives are real animals that were never annotated.
+\end{abstract}
+
+\begin{IEEEkeywords}
+object detection, YOLO11, deep learning, wildlife monitoring, transfer learning
+\end{IEEEkeywords}
+
+\section{Introduction}
+Fine-tuning a small, COCO-pretrained YOLO11 model for 26 minutes on a free GPU is enough to detect four large African mammals and tell them apart almost without error. What seems hardest is separating animals in dense herds. That distinction matters because the purpose here is counting: wildlife surveys need to know how many animals of each species appear in camera-trap, drone or field images, and counting them by hand takes a lot of expert time.
+
+This project addresses \emph{deep learning-based object detection} of four large African mammals: African buffalo, elephant, rhinoceros and zebra. A single detector, YOLO11 \cite{yolo11}, is fine-tuned from COCO-pretrained weights \cite{coco}, trained on the training split, tuned with the validation split, and evaluated once on a held-out test split. Following the course guidelines, we report class-based and overall precision, recall, F1-score and mean average precision (mAP), together with a failure analysis by object size and crowding.
+
+The contributions of this work are: (i) a reproducible training and evaluation pipeline on Kaggle Notebooks with a documented, fixed-seed split; (ii) per-class and overall test-set metrics; (iii) an error analysis that measures how recall depends on object size and the number of animals per image; and (iv) a stand-alone demo program that detects the animals in any input image.
+
+\section{Related Work}
+Two-stage detectors such as Faster R-CNN \cite{fasterrcnn} first propose candidate regions and then classify them. They are accurate but relatively slow. Single-stage detectors, starting with YOLO \cite{yolo}, predict boxes and classes in one forward pass and can run in real time. Later YOLO versions added multi-scale feature pyramids, anchor-free heads and stronger augmentation. YOLO11 \cite{yolo11,yolo11overview} is a recent member of this family, with C3k2 blocks and a spatial-attention (C2PSA) module in the backbone. In ecology, deep networks have been used to identify, count and describe animals in camera-trap images \cite{norouzzadeh}, which motivates detection-based monitoring. The metrics used here follow the PASCAL VOC \cite{voc} and COCO \cite{coco} protocols, as reviewed in \cite{padilla}.
+
+\section{Dataset}
+We use the \emph{African Wildlife} dataset by B.~Ferreira on Kaggle \cite{dataset}. Images are stored in one folder per species, and each image has a YOLO-format label file (\texttt{class x\_c y\_c w h}, normalised). An audit of the data (Table~\ref{tab:data}, Fig.~\ref{fig:data}) found 1504 images (376 per folder) and 2685 boxes, no unlabelled images and no invalid label lines. The dataset is balanced by image but not by instance: zebras (824) and elephants (748) usually appear in groups. Some images contain several species (e.g., 13 buffalo-folder boxes are zebras). Most images contain one or two animals, but one image contains 25 zebras. Box sizes are wide-ranging, and many animals fill more than 30\% of the image.
+
+\begin{table}[t]
+\caption{Every species has 376 images, but zebras and elephants have the most boxes}
+\label{tab:data}
+\centering
+\begin{tabular}{lrrrr}
+\toprule
+Class & Images & Boxes & Boxes/img & Max \\
+\midrule
+buffalo  & 376 & 554 & 1.50 & 10 \\
+elephant & 376 & 748 & 2.00 & 14 \\
+rhino    & 376 & 559 & 1.51 & 6 \\
+zebra    & 376 & 824 & 2.13 & 25 \\
+\midrule
+total    & 1504 & 2685 & 1.79 & 25 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{dataset_stats.png}
+\caption{The dataset is balanced by image but not by animal. Instances per class, boxes per image and box area as a fraction of the image.}
+\label{fig:data}
+\end{figure}
+
+The source provides no split, so we created a fixed-seed (seed 42) split, stratified by species folder, into 70\% training, 15\% validation and 15\% test (Table~\ref{tab:split}). The exact file lists are saved in \texttt{split.json} for reproducibility. The test set was not used for training, model selection or hyperparameter choices.
+
+After training, a perceptual-hash check (dHash, 64 bits; \texttt{check\_duplicates.py}) showed that the dataset contains the same photo more than once under different file numbers. 19 of the 226 test images are copies or near-copies (Hamming distance $\leq 4$) of a training or validation image, 13 of them exact hash matches with training images, so the random split could not keep them apart. Section~VI-B reports the results with and without these images.
+
+\begin{table}[t]
+\caption{The stratified split keeps all four species in every subset (boxes per class)}
+\label{tab:split}
+\centering
+\begin{tabular}{lrrrrr}
+\toprule
+Split & Images & buffalo & elephant & rhino & zebra \\
+\midrule
+train & 1052 & 385 & 543 & 391 & 567 \\
+val   & 226  & 80  & 113 & 79  & 143 \\
+test  & 226  & 89  & 92  & 89  & 114 \\
+\midrule
+total & 1504 & 554 & 748 & 559 & 824 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Method}
+\subsection{Detector}
+We use YOLO11s (Ultralytics) \cite{yolo11}, the small variant, with 9.43\,M parameters and 21.7\,GFLOPs at 640$\times$640. The backbone stacks strided convolutions and C3k2 blocks, followed by spatial pyramid pooling (SPPF) and a C2PSA attention block. A PAN-style neck fuses features at three scales (strides 8, 16, 32). An anchor-free, decoupled head predicts box offsets and class scores at each location. The box branch is trained with the CIoU loss and distribution focal loss (DFL), and the class branch with binary cross-entropy. Non-maximum suppression (NMS) removes duplicate boxes at inference.
+
+\subsection{Transfer learning}
+The network is initialised from COCO-pretrained weights. The 80-class head is replaced by a 4-class head. Because COCO already contains \emph{elephant} and \emph{zebra}, Ultralytics copies those two class rows of the head from the pretrained weights by name, while \emph{buffalo} and \emph{rhino} are learned from scratch. Before fine-tuning, the COCO model labels rhinos as ``elephant'' and buffalo as ``cow'' (Fig.~\ref{fig:coco}), which shows why fine-tuning is needed.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.85\columnwidth]{coco_baseline_rhino.jpg}
+\caption{Before fine-tuning, the COCO model calls three rhinos elephants. Test image; after fine-tuning all three are detected as rhino.}
+\label{fig:coco}
+\end{figure}
+
+\subsection{Training setup}
+Training ran on Kaggle Notebooks with one NVIDIA Tesla T4 GPU (Ultralytics 8.4.226, PyTorch 2.11). Settings: image size 640, batch size 16, up to 100 epochs, early-stopping patience 20, automatic optimiser selection (AdamW, lr\,=\,0.00125, momentum 0.9, weight decay 5$\times$10$^{-4}$), 3 warm-up epochs, mixed precision, seed 42 and deterministic mode. We used the default augmentation: mosaic (switched off for the last 10 epochs), horizontal flip (p\,=\,0.5), HSV jitter, random scale (0.5) and translation (0.1). The checkpoint with the best validation fitness, $0.1\,\mathrm{mAP}_{50} + 0.9\,\mathrm{mAP}_{50:95}$, was kept.
+
+\section{Evaluation Metrics}
+A prediction is a true positive (TP) if it has the correct class and its intersection-over-union (IoU) with an unmatched ground-truth box is at least a threshold $\tau$. Otherwise it is a false positive (FP), and unmatched ground-truth boxes are false negatives (FN). Then
+\begin{equation}
+P=\frac{TP}{TP+FP},\quad R=\frac{TP}{TP+FN},\quad F_1=\frac{2PR}{P+R}.
+\end{equation}
+Average precision (AP) is the area under the precision--recall curve of a class. mAP@0.5 averages AP over classes at $\tau=0.5$, and mAP@0.5:0.95 also averages over $\tau\in\{0.50,0.55,\dots,0.95\}$, so it rewards tight localisation. Per-class $P$ and $R$ are reported at the confidence threshold that maximises the mean F1 (Ultralytics convention), and mAP does not depend on a threshold. For the error analysis we use confidence $\geq 0.25$ and greedy class-aware matching at IoU\,$\geq$\,0.5.
+
+\section{Results}
+\subsection{Training}
+Training ran for all 100 epochs (Fig.~\ref{fig:curves}). The validation mAP rose quickly after a short dip during warm-up and leveled off after about epoch 60. The best checkpoint (epoch 88) reached $P=0.938$, $R=0.880$, mAP@0.5\,=\,0.946 and mAP@0.5:0.95\,=\,0.805 on the validation set. Training took 0.43\,h.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{training_curves.png}
+\caption{Validation mAP levels off after epoch 60; epoch 88 is kept. Training and validation losses (left), validation precision/recall (middle) and validation mAP (right). The dotted line marks it.}
+\label{fig:curves}
+\end{figure*}
+
+\subsection{Test-set performance}
+Table~\ref{tab:test} gives the class-based and overall results on the 226 test images (384 animals). Overall, the detector reaches $F_1=0.937$, mAP@0.5\,=\,0.975 and mAP@0.5:0.95\,=\,0.816. Rhino is the easiest class (mAP@0.5:0.95\,=\,0.874). Elephant (0.777) and zebra (0.785) are the hardest to localise tightly, because they often appear in overlapping groups. Fig.~\ref{fig:pr} shows the precision--recall curves. Inference takes 7.9\,ms per image on the T4 GPU (about 11\,ms including pre- and post-processing). Re-running the evaluation locally on an RTX 4050 Laptop GPU with the same weights and split reproduced these numbers.
+
+Removing the 19 duplicate test images changes the results very little (Table~\ref{tab:dedup}): on the remaining 207 images (354 animals) $P=0.946$, $R=0.917$, $F_1=0.931$, mAP@0.5\,=\,0.973 and mAP@0.5:0.95\,=\,0.808. Rhino, which has 8 of the 19 duplicates, remains the best class (mAP@0.5:0.95\,=\,0.869).
+
+\begin{table}[t]
+\caption{Rhino is the easiest class; elephant and zebra are the hardest to box tightly}
+\label{tab:test}
+\centering
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lrrrrrrr}
+\toprule
+Class & Img & Inst & P & R & F1 & mAP$_{50}$ & mAP$_{50:95}$ \\
+\midrule
+buffalo  & 57  & 89  & 0.957 & 0.899 & 0.927 & 0.965 & 0.827 \\
+elephant & 58  & 92  & 0.920 & 0.946 & 0.933 & 0.980 & 0.777 \\
+rhino    & 56  & 89  & 0.987 & 0.966 & 0.976 & 0.993 & 0.874 \\
+zebra    & 59  & 114 & 0.935 & 0.890 & 0.912 & 0.961 & 0.785 \\
+\midrule
+all & 226 & 384 & 0.950 & 0.925 & 0.937 & 0.975 & 0.816 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[t]
+\caption{Without the 19 duplicate test images the results barely change}
+\label{tab:dedup}
+\centering
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lrrrrrrr}
+\toprule
+Class & Img & Inst & P & R & F1 & mAP$_{50}$ & mAP$_{50:95}$ \\
+\midrule
+buffalo  & 52 & 82  & 0.951 & 0.890 & 0.919 & 0.962 & 0.819 \\
+elephant & 56 & 87  & 0.914 & 0.943 & 0.928 & 0.979 & 0.768 \\
+rhino    & 48 & 76  & 0.986 & 0.947 & 0.966 & 0.991 & 0.869 \\
+zebra    & 55 & 109 & 0.932 & 0.887 & 0.909 & 0.960 & 0.776 \\
+\midrule
+all & 207 & 354 & 0.946 & 0.917 & 0.931 & 0.973 & 0.808 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.95\columnwidth]{test_PR_curve.png}
+\caption{Every class stays above 0.96 AP@0.5. Precision--recall curves on the test set.}
+\label{fig:pr}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.95\columnwidth]{test_confusion_matrix.png}
+\caption{Species are almost never confused: counting every box down to confidence 0.001, 4 of 384 animals get the wrong species. Test-set confusion matrix (counts). The \emph{background} column counts low-confidence predictions with no matching animal.}
+\label{fig:cm}
+\end{figure}
+
+\subsection{Error analysis}
+The confusion matrix (Fig.~\ref{fig:cm}) shows that the model almost never confuses species: counting every detection down to confidence 0.001 (the setting used for mAP), 4 of 384 animals receive the wrong species (three rhinos predicted as buffalo or elephant, and one zebra predicted as rhino); at the 0.25 operating threshold only 1 does. The large \emph{background} column comes from evaluating at a very low confidence (0.001), as mAP computation requires. At the operating threshold of 0.25 there are $TP=369$, $FP=57$ and $FN=15$ (14 missed and 1 misclassified animal).
+
+Table~\ref{tab:breakdown} breaks recall down by object size and crowding. Recall tends to fall as images get more crowded, from 0.98 for a single animal to 0.96 for two or three and 0.93 for four to six; these three bins hold 376 of the 384 test animals. The differences are small, however: the 4--6 bin has 57 animals and 4 misses, so the trend is suggestive rather than proven, and crowded images also tend to contain smaller animals. The 7+ bin contains a single image with 8 animals, of which one was missed (0.88), so it confirms the direction of the trend but not its size. In herds, neighbouring animals overlap and are merged or removed by NMS. Medium-sized animals (2--10\% of the image) have the lowest recall (0.90), and they are typically distant members of a herd. The \emph{small} bin also contains only 8 objects, so its recall of 1.00 is not reliable.
+
+\begin{table}[t]
+\caption{Recall tends to fall as images get more crowded (test set, conf $\geq$ 0.25, IoU $\geq$ 0.5)}
+\label{tab:breakdown}
+\centering
+\begin{tabular}{lrrr}
+\toprule
+Group & $n$ & Recall & Missed \\
+\midrule
+small ($<$2\% of image)   & 8   & 1.000 & 0 \\
+medium (2--10\%)          & 82  & 0.902 & 8 \\
+large (10--30\%)          & 132 & 0.970 & 3 \\
+very large ($>$30\%)      & 162 & 0.981 & 3 \\
+\midrule
+1 animal / image          & 123 & 0.984 & 1 \\
+2--3 animals              & 196 & 0.959 & 8 \\
+4--6 animals              & 57  & 0.930 & 4 \\
+7+ animals                & 8   & 0.875 & 1 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Fig.~\ref{fig:good} shows typical correct detections, and Fig.~\ref{fig:bad} shows the eight test images with the most errors. Several ``false positives'' there are real animals that were never annotated. For example, in \texttt{zebra\_231} only the front zebra is labelled, but the model also finds the herd in the background. Precision is therefore somewhat underestimated. Other errors are partly hidden buffalo in dense groups and duplicate boxes on overlapping zebras.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{correct_detections.png}
+\caption{Predicted boxes closely match the annotations for all four species. Test images, at least one per class (white: ground truth, coloured: prediction).}
+\label{fig:good}
+\end{figure*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{failure_detections.png}
+\caption{The worst errors come from herds and from animals nobody labelled. The eight test images with the most errors; misses occur in overlapping herds.}
+\label{fig:bad}
+\end{figure*}
+
+\section{Discussion}
+The detector's accuracy comes cheaply. All four species are large animals with distinctive shapes and textures, two of them already exist in COCO, and fine-tuning converged in under half an hour. Species are almost never confused, and at 7.9\,ms per image the model runs in real time.
+
+Crowding appears to be the failure that matters most, because the intended use is counting. When animals overlap, neighbouring boxes are merged or suppressed, recall drops and the remaining boxes are looser. This is also why elephant and zebra, which usually stand in groups, have the lowest mAP@0.5:0.95. Some errors are not the model's: unlabelled background animals inflate the false-positive count, so precision is somewhat underestimated. Others are genuine, such as rocks and dark bushes taken for a rhino or a buffalo.
+
+These numbers come from a single training run and 226 test images, 19 of which repeat a training or validation photo (Section III). A few images can move a per-class metric by several points, and the two bins with only 8 animals (small objects, 7+ animals per image) support no conclusion on their own.
+
+\section{Conclusion}
+A detector fine-tuned in under half an hour rarely confuses species on this dataset: at the 0.25 operating threshold only 1 of 384 test animals received the wrong species. Whether this holds for camera-trap or drone survey images, which look different from these mostly close-range photos, was not tested. It is also not yet proven on large herds, where counting matters most, because recall already falls to 0.93 with four to six animals per image and the test set holds just one image with more. The next experiment should therefore target crowding directly: tiled or 960-pixel inference for distant animals, an NMS IoU threshold tuned on herd images, re-annotation of the unlabelled background animals, removal of duplicate photos before splitting, a test set with more herd images, and several seeds to report mean $\pm$ standard deviation. The code, the split file and a demo program that detects animals in any input image accompany this report.
+
+\begin{thebibliography}{9}
+\bibitem{yolo11} G.~Jocher and J.~Qiu, ``Ultralytics YOLO11,'' version 11.0.0, 2024. [Online]. Available: \url{https://github.com/ultralytics/ultralytics}
+\bibitem{yolo11overview} R.~Khanam and M.~Hussain, ``YOLOv11: An overview of the key architectural enhancements,'' \emph{arXiv preprint arXiv:2410.17725}, 2024.
+\bibitem{yolo} J.~Redmon, S.~Divvala, R.~Girshick, and A.~Farhadi, ``You only look once: Unified, real-time object detection,'' in \emph{Proc. IEEE CVPR}, 2016, pp.~779--788.
+\bibitem{fasterrcnn} S.~Ren, K.~He, R.~Girshick, and J.~Sun, ``Faster R-CNN: Towards real-time object detection with region proposal networks,'' in \emph{Proc. NeurIPS}, 2015, pp.~91--99.
+\bibitem{coco} T.-Y.~Lin \emph{et al.}, ``Microsoft COCO: Common objects in context,'' in \emph{Proc. ECCV}, 2014, pp.~740--755.
+\bibitem{voc} M.~Everingham, L.~Van~Gool, C.~K.~I.~Williams, J.~Winn, and A.~Zisserman, ``The PASCAL visual object classes (VOC) challenge,'' \emph{Int. J. Comput. Vis.}, vol.~88, no.~2, pp.~303--338, 2010.
+\bibitem{padilla} R.~Padilla, S.~L.~Netto, and E.~A.~B.~da~Silva, ``A survey on performance metrics for object-detection algorithms,'' in \emph{Proc. IWSSIP}, 2020, pp.~237--242.
+\bibitem{norouzzadeh} M.~S.~Norouzzadeh \emph{et al.}, ``Automatically identifying, counting, and describing wild animals in camera-trap images with deep learning,'' \emph{Proc. Natl. Acad. Sci. USA}, vol.~115, no.~25, pp.~E5716--E5725, 2018.
+\bibitem{dataset} B.~Ferreira, ``African Wildlife,'' Kaggle dataset. [Online]. Available: \url{https://www.kaggle.com/datasets/biancaferreira/african-wildlife}
+\end{thebibliography}
+
+\end{document}

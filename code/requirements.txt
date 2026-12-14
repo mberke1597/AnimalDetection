@@ -1,0 +1,10 @@
+# Local demo / evaluation (tested on Windows 11, Python 3.10, RTX 4050 Laptop GPU)
+# For a GPU, install PyTorch with CUDA first:  pip install torch --index-url https://download.pytorch.org/whl/cu124
+ultralytics==8.4.226
+torch>=2.2
+opencv-python
+numpy
+Pillow
+pandas
+matplotlib
+scikit-learn

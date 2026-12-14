@@ -1,0 +1,385 @@
+img,cls,area,n_in_img,status,size,crowding
+buffalo_002.jpg,buffalo,0.417257761968,1,detected,very large >30%,1 animal
+buffalo_009.jpg,buffalo,0.37707881597099996,1,detected,very large >30%,1 animal
+buffalo_014.jpg,buffalo,0.120491074374,1,detected,large 10-30%,1 animal
+buffalo_049.jpg,buffalo,0.614217400628,1,detected,very large >30%,1 animal
+buffalo_050.jpg,buffalo,0.7206269157040001,1,detected,very large >30%,1 animal
+buffalo_055.jpg,buffalo,0.7666668000000001,1,detected,very large >30%,1 animal
+buffalo_063.jpg,buffalo,0.501954184121,4,detected,very large >30%,4-6
+buffalo_063.jpg,buffalo,0.15306406572599998,4,detected,large 10-30%,4-6
+buffalo_063.jpg,buffalo,0.042823778178,4,missed,medium 2-10%,4-6
+buffalo_063.jpg,buffalo,0.052151346018,4,detected,medium 2-10%,4-6
+buffalo_088.jpg,buffalo,0.742360981684,1,detected,very large >30%,1 animal
+buffalo_089.jpg,buffalo,0.472239165625,1,detected,very large >30%,1 animal
+buffalo_100.jpg,buffalo,0.20082028384,3,detected,large 10-30%,2-3
+buffalo_100.jpg,buffalo,0.202199806392,3,detected,large 10-30%,2-3
+buffalo_100.jpg,buffalo,0.27763156269999995,3,detected,large 10-30%,2-3
+buffalo_106.jpg,buffalo,0.5902727925000001,1,detected,very large >30%,1 animal
+buffalo_107.jpg,buffalo,0.523572496875,1,detected,very large >30%,1 animal
+buffalo_122.jpg,buffalo,0.7249239000000001,1,detected,very large >30%,1 animal
+buffalo_136.jpg,buffalo,0.080527508698,1,detected,medium 2-10%,1 animal
+buffalo_139.jpg,buffalo,0.9380005134960001,1,detected,very large >30%,1 animal
+buffalo_157.jpg,buffalo,0.213,1,detected,large 10-30%,1 animal
+buffalo_161.jpg,buffalo,0.4493956125,1,detected,very large >30%,1 animal
+buffalo_163.jpg,buffalo,0.4150002,1,detected,very large >30%,1 animal
+buffalo_167.jpg,buffalo,0.31653659375000004,4,detected,very large >30%,4-6
+buffalo_167.jpg,buffalo,0.269951666146,4,detected,large 10-30%,4-6
+buffalo_167.jpg,buffalo,0.05516923125,4,detected,medium 2-10%,4-6
+buffalo_167.jpg,buffalo,0.1410544,4,detected,large 10-30%,4-6
+buffalo_170.jpg,buffalo,0.7755575839350001,1,detected,very large >30%,1 animal
+buffalo_190.jpg,buffalo,0.846270336,1,detected,very large >30%,1 animal
+buffalo_191.jpg,buffalo,0.21721299490800003,1,detected,large 10-30%,1 animal
+buffalo_192.jpg,buffalo,0.163169951988,3,detected,large 10-30%,2-3
+buffalo_192.jpg,buffalo,0.20189275506799997,3,detected,large 10-30%,2-3
+buffalo_192.jpg,buffalo,0.249624407262,3,detected,large 10-30%,2-3
+buffalo_206.jpg,buffalo,0.140546928336,4,detected,large 10-30%,4-6
+buffalo_206.jpg,buffalo,0.06012144045599999,4,detected,medium 2-10%,4-6
+buffalo_206.jpg,buffalo,0.067654047804,4,missed,medium 2-10%,4-6
+buffalo_206.jpg,buffalo,0.038620061021999996,4,detected,medium 2-10%,4-6
+buffalo_213.jpg,buffalo,0.34133443125,1,detected,very large >30%,1 animal
+buffalo_215.jpg,buffalo,0.5648437500000001,1,detected,very large >30%,1 animal
+buffalo_217.jpg,buffalo,0.151514010684,3,detected,large 10-30%,2-3
+buffalo_217.jpg,buffalo,0.10793925,3,detected,large 10-30%,2-3
+buffalo_217.jpg,buffalo,0.10741646231,3,detected,large 10-30%,2-3
+buffalo_218.jpg,buffalo,0.881053641216,1,detected,very large >30%,1 animal
+buffalo_227.jpg,buffalo,0.31457996912999997,2,detected,very large >30%,2-3
+buffalo_227.jpg,buffalo,0.201948092082,2,detected,large 10-30%,2-3
+buffalo_236.jpg,buffalo,0.44140098971700004,1,detected,very large >30%,1 animal
+buffalo_237.jpg,buffalo,0.262645720608,1,detected,large 10-30%,1 animal
+buffalo_242.jpg,buffalo,0.727156076309,1,detected,very large >30%,1 animal
+buffalo_252.jpg,buffalo,0.382607252196,2,detected,very large >30%,2-3
+buffalo_252.jpg,buffalo,0.28499990000000003,2,detected,large 10-30%,2-3
+buffalo_258.jpg,buffalo,0.46478958969600004,1,detected,very large >30%,1 animal
+buffalo_261.jpg,buffalo,0.43144025920600004,1,detected,very large >30%,1 animal
+buffalo_265.jpg,buffalo,0.606021582348,1,detected,very large >30%,1 animal
+buffalo_268.jpg,buffalo,0.355029240625,1,detected,very large >30%,1 animal
+buffalo_270.jpg,buffalo,0.37157925,1,detected,very large >30%,1 animal
+buffalo_274.jpg,buffalo,0.5372653691299999,1,detected,very large >30%,1 animal
+buffalo_295.jpg,buffalo,0.047086093749999995,3,detected,medium 2-10%,2-3
+buffalo_295.jpg,buffalo,0.16803225,3,detected,large 10-30%,2-3
+buffalo_295.jpg,buffalo,0.301297109354,3,detected,very large >30%,2-3
+buffalo_297.jpg,buffalo,0.059470256208,5,detected,medium 2-10%,4-6
+buffalo_297.jpg,buffalo,0.095523953632,5,detected,medium 2-10%,4-6
+buffalo_297.jpg,zebra,0.032977107348,5,detected,medium 2-10%,4-6
+buffalo_297.jpg,zebra,0.031748363788,5,detected,medium 2-10%,4-6
+buffalo_297.jpg,zebra,0.021799028125,5,detected,medium 2-10%,4-6
+buffalo_305.jpg,buffalo,0.08389353749999999,2,detected,medium 2-10%,2-3
+buffalo_305.jpg,buffalo,0.332701466174,2,detected,very large >30%,2-3
+buffalo_308.jpg,buffalo,0.39833626875,2,detected,very large >30%,2-3
+buffalo_308.jpg,buffalo,0.129321302935,2,detected,large 10-30%,2-3
+buffalo_311.jpg,buffalo,0.6254391687499999,1,detected,very large >30%,1 animal
+buffalo_321.jpg,buffalo,0.4462160875,1,detected,very large >30%,1 animal
+buffalo_325.jpg,buffalo,0.530618841765,2,missed,very large >30%,2-3
+buffalo_325.jpg,buffalo,0.597170783826,2,detected,very large >30%,2-3
+buffalo_330.jpg,buffalo,0.655168116132,1,detected,very large >30%,1 animal
+buffalo_343.jpg,buffalo,0.5023539972340001,1,detected,very large >30%,1 animal
+buffalo_344.jpg,buffalo,0.215545874282,3,detected,large 10-30%,2-3
+buffalo_344.jpg,buffalo,0.178415364717,3,detected,large 10-30%,2-3
+buffalo_344.jpg,buffalo,0.092051423163,3,detected,medium 2-10%,2-3
+buffalo_346.jpg,buffalo,0.13614003420600002,3,detected,large 10-30%,2-3
+buffalo_346.jpg,buffalo,0.18182448750000002,3,missed,large 10-30%,2-3
+buffalo_346.jpg,buffalo,0.237161925,3,detected,large 10-30%,2-3
+buffalo_350.jpg,buffalo,0.597253961043,1,detected,very large >30%,1 animal
+buffalo_358.jpg,buffalo,0.450791599261,1,detected,very large >30%,1 animal
+buffalo_362.jpg,buffalo,0.717900479772,1,detected,very large >30%,1 animal
+buffalo_368.jpg,buffalo,0.537996559755,1,detected,very large >30%,1 animal
+buffalo_371.jpg,buffalo,0.39792538236899994,1,detected,very large >30%,1 animal
+buffalo_375.jpg,buffalo,0.30331461560399997,2,detected,very large >30%,2-3
+buffalo_375.jpg,buffalo,0.26525631285900003,2,detected,large 10-30%,2-3
+buffalo_377.jpg,buffalo,0.14188119484800002,5,detected,large 10-30%,4-6
+buffalo_377.jpg,buffalo,0.09739227647800001,5,detected,medium 2-10%,4-6
+buffalo_377.jpg,buffalo,0.039077426647,5,detected,medium 2-10%,4-6
+buffalo_377.jpg,buffalo,0.029191420566000003,5,detected,medium 2-10%,4-6
+buffalo_377.jpg,buffalo,0.020056941216,5,missed,medium 2-10%,4-6
+elephant_004.jpg,elephant,0.1540427625,2,detected,large 10-30%,2-3
+elephant_004.jpg,elephant,0.1126303125,2,detected,large 10-30%,2-3
+elephant_005.jpg,elephant,0.543433,2,detected,very large >30%,2-3
+elephant_005.jpg,elephant,0.34477625,2,detected,very large >30%,2-3
+elephant_016.jpg,elephant,0.102424866146,1,detected,large 10-30%,1 animal
+elephant_023.jpg,elephant,0.23638450000000003,1,detected,large 10-30%,1 animal
+elephant_033.jpg,elephant,0.068665309375,2,detected,medium 2-10%,2-3
+elephant_033.jpg,elephant,0.281884683854,2,detected,large 10-30%,2-3
+elephant_047.jpg,elephant,0.78213823,1,detected,very large >30%,1 animal
+elephant_054.jpg,elephant,0.022461005729000002,2,detected,medium 2-10%,2-3
+elephant_054.jpg,elephant,0.15382826249999998,2,detected,large 10-30%,2-3
+elephant_060.jpg,elephant,0.407135232,2,detected,very large >30%,2-3
+elephant_060.jpg,elephant,0.12486474,2,detected,large 10-30%,2-3
+elephant_065.jpg,elephant,0.576592721875,1,detected,very large >30%,1 animal
+elephant_069.jpg,elephant,0.42234645364600004,1,detected,very large >30%,1 animal
+elephant_076.jpg,elephant,0.411497165625,1,detected,very large >30%,1 animal
+elephant_086.jpg,elephant,0.2954878,2,detected,large 10-30%,2-3
+elephant_086.jpg,elephant,0.101799916866,2,detected,large 10-30%,2-3
+elephant_096.jpg,elephant,0.40302253749999994,1,detected,very large >30%,1 animal
+elephant_101.jpg,elephant,0.19346720205,2,detected,large 10-30%,2-3
+elephant_101.jpg,elephant,0.0305618625,2,detected,medium 2-10%,2-3
+elephant_103.jpg,elephant,0.23701811562500003,4,detected,large 10-30%,4-6
+elephant_103.jpg,elephant,0.125592553125,4,detected,large 10-30%,4-6
+elephant_103.jpg,elephant,0.125635025,4,detected,large 10-30%,4-6
+elephant_103.jpg,elephant,0.041308593750000004,4,detected,medium 2-10%,4-6
+elephant_108.jpg,elephant,0.848474175072,1,detected,very large >30%,1 animal
+elephant_118.jpg,elephant,0.3802498375,2,detected,very large >30%,2-3
+elephant_118.jpg,elephant,0.053658250091999996,2,missed,medium 2-10%,2-3
+elephant_122.jpg,elephant,0.45650423749999997,1,detected,very large >30%,1 animal
+elephant_124.jpg,elephant,0.4893802125,1,detected,very large >30%,1 animal
+elephant_126.jpg,elephant,0.5866695000000001,1,detected,very large >30%,1 animal
+elephant_129.jpg,elephant,0.38094249374999994,2,detected,very large >30%,2-3
+elephant_129.jpg,elephant,0.289091188254,2,detected,large 10-30%,2-3
+elephant_144.jpg,elephant,0.41548618125000003,2,detected,very large >30%,2-3
+elephant_144.jpg,elephant,0.48698789374999996,2,detected,very large >30%,2-3
+elephant_145.jpg,elephant,0.22194103750000002,1,detected,large 10-30%,1 animal
+elephant_150.jpg,elephant,0.573500870996,1,detected,very large >30%,1 animal
+elephant_152.jpg,elephant,0.21836171875,3,detected,large 10-30%,2-3
+elephant_152.jpg,elephant,0.13369561875000002,3,missed,large 10-30%,2-3
+elephant_152.jpg,elephant,0.15574525,3,detected,large 10-30%,2-3
+elephant_154.jpg,elephant,0.09964349031599999,2,detected,medium 2-10%,2-3
+elephant_154.jpg,elephant,0.036263699999999996,2,detected,medium 2-10%,2-3
+elephant_160.jpg,elephant,0.24473971562499997,1,detected,large 10-30%,1 animal
+elephant_163.jpg,elephant,0.42002325,1,detected,very large >30%,1 animal
+elephant_170.jpg,elephant,0.3473421,2,detected,very large >30%,2-3
+elephant_170.jpg,elephant,0.460256175,2,detected,very large >30%,2-3
+elephant_178.jpg,elephant,0.149531569271,1,detected,large 10-30%,1 animal
+elephant_180.jpg,elephant,0.523510139168,1,detected,very large >30%,1 animal
+elephant_186.jpg,elephant,0.7745902499999999,2,detected,very large >30%,2-3
+elephant_186.jpg,elephant,0.21444696875000002,2,detected,large 10-30%,2-3
+elephant_189.jpg,elephant,0.166982243505,2,detected,large 10-30%,2-3
+elephant_189.jpg,elephant,0.01255480434,2,detected,small <2%,2-3
+elephant_190.jpg,elephant,0.031289175,2,detected,medium 2-10%,2-3
+elephant_190.jpg,elephant,0.319234915104,2,detected,very large >30%,2-3
+elephant_192.jpg,elephant,0.41503922135399995,1,detected,very large >30%,1 animal
+elephant_204.jpg,elephant,0.548199070956,1,detected,very large >30%,1 animal
+elephant_218.jpg,elephant,0.2809365,2,detected,large 10-30%,2-3
+elephant_218.jpg,elephant,0.21014050199999998,2,detected,large 10-30%,2-3
+elephant_223.jpg,elephant,0.499754027994,5,detected,very large >30%,4-6
+elephant_223.jpg,elephant,0.092707078613,5,detected,medium 2-10%,4-6
+elephant_223.jpg,elephant,0.11087244000000002,5,detected,large 10-30%,4-6
+elephant_223.jpg,elephant,0.173154608009,5,detected,large 10-30%,4-6
+elephant_223.jpg,elephant,0.06124566264,5,detected,medium 2-10%,4-6
+elephant_229.jpg,elephant,0.183357253125,2,detected,large 10-30%,2-3
+elephant_229.jpg,elephant,0.040022284543999996,2,detected,medium 2-10%,2-3
+elephant_237.jpg,elephant,0.21399072943400002,4,detected,large 10-30%,4-6
+elephant_237.jpg,elephant,0.0656252,4,detected,medium 2-10%,4-6
+elephant_237.jpg,elephant,0.23527794704399999,4,detected,large 10-30%,4-6
+elephant_237.jpg,elephant,0.050827670607999996,4,detected,medium 2-10%,4-6
+elephant_250.jpg,elephant,0.5722238896959999,1,detected,very large >30%,1 animal
+elephant_254.jpg,elephant,0.2970736125,1,detected,large 10-30%,1 animal
+elephant_271.jpg,elephant,0.472457984375,1,detected,very large >30%,1 animal
+elephant_289.jpg,elephant,0.5038052353040001,1,detected,very large >30%,1 animal
+elephant_290.jpg,elephant,0.7435070150759999,3,detected,very large >30%,2-3
+elephant_290.jpg,zebra,0.16013308401600002,3,detected,large 10-30%,2-3
+elephant_290.jpg,zebra,0.139470808066,3,detected,large 10-30%,2-3
+elephant_308.jpg,elephant,0.295666160304,2,detected,large 10-30%,2-3
+elephant_308.jpg,elephant,0.00466634962,2,detected,small <2%,2-3
+elephant_314.jpg,elephant,0.773741696896,1,detected,very large >30%,1 animal
+elephant_319.jpg,elephant,0.07136815238600001,3,detected,medium 2-10%,2-3
+elephant_319.jpg,elephant,0.377930069468,3,detected,very large >30%,2-3
+elephant_319.jpg,elephant,0.13106637022800002,3,detected,large 10-30%,2-3
+elephant_327.jpg,elephant,0.505173477956,1,detected,very large >30%,1 animal
+elephant_338.jpg,elephant,0.64356200019,1,detected,very large >30%,1 animal
+elephant_344.jpg,elephant,0.10975513437500001,1,detected,large 10-30%,1 animal
+elephant_346.jpg,elephant,0.41638487480999997,2,detected,very large >30%,2-3
+elephant_346.jpg,elephant,0.183461840646,2,detected,large 10-30%,2-3
+elephant_363.jpg,elephant,0.10016697223399999,1,detected,large 10-30%,1 animal
+elephant_372.jpg,elephant,0.09716544981,2,detected,medium 2-10%,2-3
+elephant_372.jpg,elephant,0.007943424999999999,2,detected,small <2%,2-3
+elephant_374.jpg,elephant,0.31539300000000003,1,detected,very large >30%,1 animal
+elephant_377.jpg,elephant,0.25074932538,1,detected,large 10-30%,1 animal
+rhino_001.jpg,rhino,0.332222556474,2,detected,very large >30%,2-3
+rhino_001.jpg,rhino,0.078215045247,2,detected,medium 2-10%,2-3
+rhino_005.jpg,rhino,0.136101657062,2,detected,large 10-30%,2-3
+rhino_005.jpg,rhino,0.346492514472,2,detected,very large >30%,2-3
+rhino_007.jpg,rhino,0.28209604,1,detected,large 10-30%,1 animal
+rhino_008.jpg,rhino,0.34919324302200005,1,missed,very large >30%,1 animal
+rhino_014.jpg,rhino,0.165138097168,2,detected,large 10-30%,2-3
+rhino_014.jpg,rhino,0.16132151037599998,2,detected,large 10-30%,2-3
+rhino_026.jpg,rhino,0.420168264,1,detected,very large >30%,1 animal
+rhino_046.jpg,rhino,0.344345925555,1,detected,very large >30%,1 animal
+rhino_047.jpg,rhino,0.45806893600000004,1,detected,very large >30%,1 animal
+rhino_056.jpg,rhino,0.79557605625,1,detected,very large >30%,1 animal
+rhino_066.jpg,rhino,0.695312221875,1,detected,very large >30%,1 animal
+rhino_074.jpg,rhino,0.45273326873999997,1,detected,very large >30%,1 animal
+rhino_076.jpg,rhino,0.09071993335600001,2,detected,medium 2-10%,2-3
+rhino_076.jpg,rhino,0.151107747089,2,detected,large 10-30%,2-3
+rhino_079.jpg,rhino,0.22470902918799998,2,detected,large 10-30%,2-3
+rhino_079.jpg,rhino,0.184235911858,2,detected,large 10-30%,2-3
+rhino_094.jpg,rhino,0.152073514593,1,detected,large 10-30%,1 animal
+rhino_109.jpg,rhino,0.38601617153400003,2,detected,very large >30%,2-3
+rhino_109.jpg,rhino,0.8018593360499999,2,detected,very large >30%,2-3
+rhino_124.jpg,rhino,0.634813826247,1,detected,very large >30%,1 animal
+rhino_129.jpg,rhino,0.14022482249999998,2,detected,large 10-30%,2-3
+rhino_129.jpg,rhino,0.3081375,2,detected,very large >30%,2-3
+rhino_130.jpg,rhino,0.319995100584,2,detected,very large >30%,2-3
+rhino_130.jpg,rhino,0.068102834211,2,detected,medium 2-10%,2-3
+rhino_136.jpg,rhino,0.22189678296999996,2,detected,large 10-30%,2-3
+rhino_136.jpg,rhino,0.8833056919560001,2,detected,very large >30%,2-3
+rhino_158.jpg,rhino,0.32204635092,2,detected,very large >30%,2-3
+rhino_158.jpg,rhino,0.36173778946999996,2,detected,very large >30%,2-3
+rhino_164.jpg,rhino,0.572635549482,1,detected,very large >30%,1 animal
+rhino_174.jpg,rhino,0.643266734688,1,detected,very large >30%,1 animal
+rhino_184.jpg,rhino,0.487695140625,1,detected,very large >30%,1 animal
+rhino_187.jpg,rhino,0.943482746875,1,detected,very large >30%,1 animal
+rhino_188.jpg,rhino,0.170265498289,1,detected,large 10-30%,1 animal
+rhino_196.jpg,rhino,0.102636788807,2,detected,large 10-30%,2-3
+rhino_196.jpg,rhino,0.281235746638,2,detected,large 10-30%,2-3
+rhino_199.jpg,rhino,0.618947175,1,detected,very large >30%,1 animal
+rhino_211.jpg,rhino,0.0345609,3,detected,medium 2-10%,2-3
+rhino_211.jpg,rhino,0.08956932499999999,3,detected,medium 2-10%,2-3
+rhino_211.jpg,rhino,0.10048042060800001,3,detected,large 10-30%,2-3
+rhino_220.jpg,rhino,0.5791623301309999,2,missed,very large >30%,2-3
+rhino_220.jpg,rhino,0.41323171416800003,2,detected,very large >30%,2-3
+rhino_222.jpg,rhino,0.43322386950999997,1,detected,very large >30%,1 animal
+rhino_237.jpg,rhino,0.529444679265,2,detected,very large >30%,2-3
+rhino_237.jpg,rhino,0.018623325,2,detected,small <2%,2-3
+rhino_240.jpg,rhino,0.389323017272,3,detected,very large >30%,2-3
+rhino_240.jpg,rhino,0.118149299092,3,detected,large 10-30%,2-3
+rhino_240.jpg,rhino,0.027434525190000003,3,detected,medium 2-10%,2-3
+rhino_242.jpg,rhino,0.42519963015199996,2,detected,very large >30%,2-3
+rhino_242.jpg,rhino,0.229716906989,2,detected,large 10-30%,2-3
+rhino_243.jpg,rhino,0.28886394374999996,2,detected,large 10-30%,2-3
+rhino_243.jpg,rhino,0.49149345513099996,2,detected,very large >30%,2-3
+rhino_244.jpg,rhino,0.247237919109,1,detected,large 10-30%,1 animal
+rhino_251.jpg,rhino,0.17386820625,3,detected,large 10-30%,2-3
+rhino_251.jpg,rhino,0.14020725143600002,3,detected,large 10-30%,2-3
+rhino_251.jpg,rhino,0.055236485304,3,detected,medium 2-10%,2-3
+rhino_253.jpg,rhino,0.422016635663,2,detected,very large >30%,2-3
+rhino_253.jpg,rhino,0.17595841875,2,detected,large 10-30%,2-3
+rhino_256.jpg,rhino,0.261824375,2,detected,large 10-30%,2-3
+rhino_256.jpg,elephant,0.062336340456,2,detected,medium 2-10%,2-3
+rhino_261.jpg,rhino,0.204603065667,1,detected,large 10-30%,1 animal
+rhino_266.jpg,rhino,0.287530439886,1,detected,large 10-30%,1 animal
+rhino_286.jpg,rhino,0.489264547044,1,detected,very large >30%,1 animal
+rhino_293.jpg,rhino,0.334886941744,2,detected,very large >30%,2-3
+rhino_293.jpg,rhino,0.092578,2,detected,medium 2-10%,2-3
+rhino_295.jpg,rhino,0.445714617652,2,detected,very large >30%,2-3
+rhino_295.jpg,rhino,0.359527328505,2,detected,very large >30%,2-3
+rhino_298.jpg,rhino,0.36100115624999995,1,detected,very large >30%,1 animal
+rhino_302.jpg,rhino,0.211767281292,1,detected,large 10-30%,1 animal
+rhino_312.jpg,rhino,0.3802239687499999,1,detected,very large >30%,1 animal
+rhino_316.jpg,rhino,0.25862355,1,detected,large 10-30%,1 animal
+rhino_317.jpg,rhino,0.4315370625,1,detected,very large >30%,1 animal
+rhino_321.jpg,rhino,0.47246959301099994,1,detected,very large >30%,1 animal
+rhino_337.jpg,rhino,0.538212891195,1,detected,very large >30%,1 animal
+rhino_342.jpg,rhino,0.2386064625,6,detected,large 10-30%,4-6
+rhino_342.jpg,rhino,0.086862382728,6,detected,medium 2-10%,4-6
+rhino_342.jpg,rhino,0.13505624060399998,6,detected,large 10-30%,4-6
+rhino_342.jpg,rhino,0.034037343708,6,detected,medium 2-10%,4-6
+rhino_342.jpg,rhino,0.04042954318,6,detected,medium 2-10%,4-6
+rhino_342.jpg,rhino,0.033761717082,6,detected,medium 2-10%,4-6
+rhino_345.jpg,rhino,0.238175625,1,detected,large 10-30%,1 animal
+rhino_351.jpg,rhino,0.42087377075599997,2,detected,very large >30%,2-3
+rhino_351.jpg,rhino,0.611344709185,2,detected,very large >30%,2-3
+rhino_352.jpg,rhino,0.20065288454400004,2,detected,large 10-30%,2-3
+rhino_352.jpg,rhino,0.414590602407,2,detected,very large >30%,2-3
+rhino_355.jpg,rhino,0.311516179434,2,detected,very large >30%,2-3
+rhino_355.jpg,rhino,0.08344592187500001,2,detected,medium 2-10%,2-3
+rhino_369.jpg,rhino,0.212568427935,2,detected,large 10-30%,2-3
+rhino_369.jpg,rhino,0.255,2,detected,large 10-30%,2-3
+rhino_379.jpg,zebra,0.240400914696,1,misclassified,large 10-30%,1 animal
+zebra_007.jpg,zebra,0.631731559375,1,detected,very large >30%,1 animal
+zebra_017.jpg,zebra,0.0636458875,2,detected,medium 2-10%,2-3
+zebra_017.jpg,zebra,0.2689651375,2,detected,large 10-30%,2-3
+zebra_025.jpg,zebra,0.1940103125,1,detected,large 10-30%,1 animal
+zebra_049.jpg,zebra,0.406810103125,1,detected,very large >30%,1 animal
+zebra_051.jpg,zebra,0.603714775077,1,detected,very large >30%,1 animal
+zebra_054.jpg,zebra,0.177408984375,2,detected,large 10-30%,2-3
+zebra_054.jpg,zebra,0.15424825,2,detected,large 10-30%,2-3
+zebra_056.jpg,zebra,0.387274475,2,detected,very large >30%,2-3
+zebra_056.jpg,zebra,0.15847135668,2,detected,large 10-30%,2-3
+zebra_076.jpg,zebra,0.0305483,8,detected,medium 2-10%,7+
+zebra_076.jpg,zebra,0.034122121874999994,8,missed,medium 2-10%,7+
+zebra_076.jpg,zebra,0.06170435400200001,8,detected,medium 2-10%,7+
+zebra_076.jpg,zebra,0.045385821312,8,detected,medium 2-10%,7+
+zebra_076.jpg,zebra,0.076391194374,8,detected,medium 2-10%,7+
+zebra_076.jpg,zebra,0.077410888932,8,detected,medium 2-10%,7+
+zebra_076.jpg,zebra,0.067163263104,8,detected,medium 2-10%,7+
+zebra_076.jpg,zebra,0.08857702499999999,8,detected,medium 2-10%,7+
+zebra_085.jpg,zebra,0.42022448437500004,1,detected,very large >30%,1 animal
+zebra_088.jpg,zebra,0.557343478125,2,detected,very large >30%,2-3
+zebra_088.jpg,zebra,0.13864922135399999,2,detected,large 10-30%,2-3
+zebra_089.jpg,zebra,0.422797342729,1,detected,very large >30%,1 animal
+zebra_091.jpg,zebra,0.558229409375,2,detected,very large >30%,2-3
+zebra_091.jpg,zebra,0.103196478125,2,missed,large 10-30%,2-3
+zebra_102.jpg,zebra,0.052373275521,3,detected,medium 2-10%,2-3
+zebra_102.jpg,zebra,0.069791596875,3,detected,medium 2-10%,2-3
+zebra_102.jpg,zebra,0.021087283854,3,detected,medium 2-10%,2-3
+zebra_133.jpg,zebra,0.073872248832,2,detected,medium 2-10%,2-3
+zebra_133.jpg,zebra,0.08935800787100001,2,detected,medium 2-10%,2-3
+zebra_139.jpg,zebra,0.26369289062499995,2,detected,large 10-30%,2-3
+zebra_139.jpg,zebra,0.05040984375,2,missed,medium 2-10%,2-3
+zebra_146.jpg,zebra,0.421484578125,2,detected,very large >30%,2-3
+zebra_146.jpg,zebra,0.20156280000000001,2,detected,large 10-30%,2-3
+zebra_149.jpg,zebra,0.5545315125,1,detected,very large >30%,1 animal
+zebra_152.jpg,zebra,0.4308331375,2,detected,very large >30%,2-3
+zebra_152.jpg,zebra,0.251903722396,2,detected,large 10-30%,2-3
+zebra_154.jpg,zebra,0.13026144799999997,2,detected,large 10-30%,2-3
+zebra_154.jpg,zebra,0.05664005999999999,2,detected,medium 2-10%,2-3
+zebra_158.jpg,zebra,0.065013046875,2,detected,medium 2-10%,2-3
+zebra_158.jpg,zebra,0.02392906698,2,detected,medium 2-10%,2-3
+zebra_164.jpg,zebra,0.3671597925,2,detected,very large >30%,2-3
+zebra_164.jpg,zebra,0.060937500000000006,2,missed,medium 2-10%,2-3
+zebra_167.jpg,zebra,0.033830921875,4,detected,medium 2-10%,4-6
+zebra_167.jpg,zebra,0.0649412,4,detected,medium 2-10%,4-6
+zebra_167.jpg,zebra,0.028437439816000002,4,detected,medium 2-10%,4-6
+zebra_167.jpg,zebra,0.01825003125,4,detected,small <2%,4-6
+zebra_168.jpg,zebra,0.41972612499999995,3,detected,very large >30%,2-3
+zebra_168.jpg,zebra,0.271900497396,3,detected,large 10-30%,2-3
+zebra_168.jpg,zebra,0.0982619625,3,detected,medium 2-10%,2-3
+zebra_177.jpg,zebra,0.168431411512,4,detected,large 10-30%,4-6
+zebra_177.jpg,zebra,0.0742828125,4,detected,medium 2-10%,4-6
+zebra_177.jpg,zebra,0.06326872873999999,4,missed,medium 2-10%,4-6
+zebra_177.jpg,zebra,0.086340241646,4,detected,medium 2-10%,4-6
+zebra_179.jpg,zebra,0.40205670521799997,1,detected,very large >30%,1 animal
+zebra_180.jpg,zebra,0.19965359062500002,2,detected,large 10-30%,2-3
+zebra_180.jpg,zebra,0.6534490625,2,detected,very large >30%,2-3
+zebra_181.jpg,zebra,0.140579050521,3,detected,large 10-30%,2-3
+zebra_181.jpg,zebra,0.18188789374999997,3,detected,large 10-30%,2-3
+zebra_181.jpg,zebra,0.163073021875,3,detected,large 10-30%,2-3
+zebra_182.jpg,zebra,0.42749984999999996,1,detected,very large >30%,1 animal
+zebra_196.jpg,zebra,0.758352,2,detected,very large >30%,2-3
+zebra_196.jpg,zebra,0.12281600000000001,2,detected,large 10-30%,2-3
+zebra_212.jpg,zebra,0.35786722000000004,2,detected,very large >30%,2-3
+zebra_212.jpg,zebra,0.5088462225,2,detected,very large >30%,2-3
+zebra_213.jpg,zebra,0.651636608,1,detected,very large >30%,1 animal
+zebra_217.jpg,zebra,0.688603011212,1,detected,very large >30%,1 animal
+zebra_225.jpg,zebra,0.46725737981399995,3,detected,very large >30%,2-3
+zebra_225.jpg,zebra,0.236298598184,3,detected,large 10-30%,2-3
+zebra_225.jpg,zebra,0.17803195,3,detected,large 10-30%,2-3
+zebra_231.jpg,zebra,0.31194045221700006,1,detected,very large >30%,1 animal
+zebra_242.jpg,zebra,0.61354731875,1,detected,very large >30%,1 animal
+zebra_247.jpg,zebra,0.3489360875,1,detected,very large >30%,1 animal
+zebra_258.jpg,zebra,0.401664985304,1,detected,very large >30%,1 animal
+zebra_260.jpg,zebra,0.17716517683699998,2,detected,large 10-30%,2-3
+zebra_260.jpg,zebra,0.122402921875,2,detected,large 10-30%,2-3
+zebra_266.jpg,zebra,0.508656775359,1,detected,very large >30%,1 animal
+zebra_267.jpg,zebra,0.14986252388100002,2,detected,large 10-30%,2-3
+zebra_267.jpg,zebra,0.340033546875,2,detected,very large >30%,2-3
+zebra_270.jpg,zebra,0.423462925,1,detected,very large >30%,1 animal
+zebra_288.jpg,zebra,0.39644853750000003,1,detected,very large >30%,1 animal
+zebra_289.jpg,zebra,0.126171952618,2,detected,large 10-30%,2-3
+zebra_289.jpg,zebra,0.15726963087,2,detected,large 10-30%,2-3
+zebra_300.jpg,zebra,0.5689173007180001,1,detected,very large >30%,1 animal
+zebra_304.jpg,zebra,0.346072722445,2,detected,very large >30%,2-3
+zebra_304.jpg,zebra,0.13537996875,2,detected,large 10-30%,2-3
+zebra_306.jpg,zebra,0.38703220019,2,detected,very large >30%,2-3
+zebra_306.jpg,zebra,0.49307409375,2,detected,very large >30%,2-3
+zebra_309.jpg,zebra,0.518270897424,1,detected,very large >30%,1 animal
+zebra_312.jpg,zebra,0.09428627924400002,4,detected,medium 2-10%,4-6
+zebra_312.jpg,zebra,0.092717158784,4,detected,medium 2-10%,4-6
+zebra_312.jpg,zebra,0.149594488239,4,detected,large 10-30%,4-6
+zebra_312.jpg,zebra,0.063001449282,4,detected,medium 2-10%,4-6
+zebra_323.jpg,zebra,0.39375000000000004,1,detected,very large >30%,1 animal
+zebra_326.jpg,zebra,0.043361475000000003,3,detected,medium 2-10%,2-3
+zebra_326.jpg,zebra,0.020270312500000002,3,detected,medium 2-10%,2-3
+zebra_326.jpg,zebra,0.023950621326,3,detected,medium 2-10%,2-3
+zebra_338.jpg,zebra,0.10500936856000001,4,detected,large 10-30%,4-6
+zebra_338.jpg,zebra,0.135180752006,4,detected,large 10-30%,4-6
+zebra_338.jpg,zebra,0.091021057348,4,detected,medium 2-10%,4-6
+zebra_338.jpg,elephant,0.42714825,4,detected,very large >30%,4-6
+zebra_340.jpg,zebra,0.11217065625,2,detected,large 10-30%,2-3
+zebra_340.jpg,zebra,0.045523620227999995,2,detected,medium 2-10%,2-3
+zebra_346.jpg,zebra,0.24199498454399998,1,detected,large 10-30%,1 animal
+zebra_356.jpg,zebra,0.213078366174,2,detected,large 10-30%,2-3
+zebra_356.jpg,zebra,0.26922392022799996,2,detected,large 10-30%,2-3
+zebra_360.jpg,zebra,0.607617,1,detected,very large >30%,1 animal
+zebra_376.jpg,zebra,0.018813314738000003,3,detected,small <2%,2-3
+zebra_376.jpg,zebra,0.012869524092,3,detected,small <2%,2-3
+zebra_376.jpg,zebra,0.018980128146000003,3,detected,small <2%,2-3
